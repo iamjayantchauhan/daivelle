@@ -20,30 +20,19 @@ const tmp = mkdtempSync(join(tmpdir(), 'daivelle-img-'));
 
 // name -> [source, widths]
 const CARD = [400, 700, 1000];
-const WIDE = [640, 1000, 1400];
+const WIDE_TALL = [400, 700, 1000, 1400];
 const IMAGES = {
   'daivelle-hero-ivory-anarkali': ['images/site/hero.jpg', [480, 800, 1200, 1600]],
-  'daivelle-boutique-rail': ['images/site/atelier-rack.jpg', WIDE],
-  'daivelle-everyday-knits': ['images/site/knits.jpg', [400, 700, 1000]],
-  'daivelle-everyday-essentials': ['images/site/essentials-rack.jpg', [400, 700, 1000]],
-  'daivelle-olive-ethnic-set-campaign': ['images/site/olive-set-campaign-original.jpg', [400, 700, 1100]],
-  'olive-embroidered-kurta-set': ['images/products/olive-set-1.jpg', [400, 480]],
-  'olive-embroidered-kurta-set-full-length': ['images/products/olive-set-2.jpg', [300, 440]],
-  'olive-kurta-floral-embroidery-detail': ['images/products/olive-set-3.jpg', [300, 600]],
-  'olive-kurta-square-neckline-detail': ['images/products/olive-set-4.jpg', [300, 600]],
-  'olive-printed-palazzo-detail': ['images/products/olive-set-5.jpg', [300, 600]],
   'ivory-chikankari-anarkali-set': ['images/products/ivory-anarkali.jpg', CARD],
   'printed-cotton-kurta-dupatta': ['images/products/printed-kurta.jpg', CARD],
-  'magenta-gold-silk-saree': ['images/products/silk-saree.jpg', CARD],
-  'aubergine-handloom-border-saree': ['images/products/border-saree.jpg', CARD],
-  'crochet-fringe-cover-up': ['images/products/crochet-cover.jpg', CARD],
-  'blush-tailored-joggers': ['images/products/blush-trousers.jpg', CARD],
-  'floral-wrap-midi-dress': ['images/products/floral-wrap.jpg', CARD],
-  'stone-grey-shift-dress': ['images/products/grey-shift.jpg', CARD],
-  'ruby-flared-maxi-dress': ['images/products/ruby-maxi.jpg', CARD],
-  'plum-off-shoulder-dress': ['images/products/plum-dress.jpg', CARD],
-  'scarlet-belted-midi-dress': ['images/products/red-midi.jpg', CARD],
-  'blush-ruffle-sleeve-blouse': ['images/products/blush-blouse.jpg', CARD]
+  'lilac-floral-kurta-set': ['images/products/lilac-floral-kurta-set.jpg', CARD],
+  'wine-brocade-kurta-set': ['images/products/wine-brocade-kurta-set.jpg', CARD],
+  'red-gold-bridal-lehenga': ['images/products/red-gold-bridal-lehenga.jpg', CARD],
+  'marigold-lehenga-dupatta': ['images/products/marigold-lehenga.jpg', CARD],
+  'blush-pink-embroidered-suit': ['images/products/blush-embroidered-suit.jpg', WIDE_TALL],
+  'sage-floral-anarkali-kurta-set': ['images/products/sage-anarkali-set-1.jpg', WIDE_TALL],
+  'sage-floral-anarkali-kurta-set-garden': ['images/products/sage-anarkali-set-2.jpg', CARD],
+  'rose-pink-brocade-suit': ['images/products/rose-brocade-suit.jpg', CARD]
 };
 
 const dims = (f) => {
