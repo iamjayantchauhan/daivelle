@@ -1,0 +1,196 @@
+{
+  "daivelle-hero-ivory-anarkali": {
+    "w": 1600,
+    "h": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "daivelle-boutique-rail": {
+    "w": 1600,
+    "h": 1067,
+    "widths": [
+      640,
+      1000,
+      1400
+    ]
+  },
+  "daivelle-everyday-knits": {
+    "w": 1200,
+    "h": 900,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "daivelle-everyday-essentials": {
+    "w": 1200,
+    "h": 800,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "daivelle-olive-ethnic-set-campaign": {
+    "w": 1199,
+    "h": 1312,
+    "widths": [
+      400,
+      700,
+      1100
+    ]
+  },
+  "olive-embroidered-kurta-set": {
+    "w": 480,
+    "h": 640,
+    "widths": [
+      400,
+      480
+    ]
+  },
+  "olive-embroidered-kurta-set-full-length": {
+    "w": 440,
+    "h": 1170,
+    "widths": [
+      300,
+      440
+    ]
+  },
+  "olive-kurta-floral-embroidery-detail": {
+    "w": 600,
+    "h": 600,
+    "widths": [
+      300,
+      600
+    ]
+  },
+  "olive-kurta-square-neckline-detail": {
+    "w": 600,
+    "h": 600,
+    "widths": [
+      300,
+      600
+    ]
+  },
+  "olive-printed-palazzo-detail": {
+    "w": 600,
+    "h": 600,
+    "widths": [
+      300,
+      600
+    ]
+  },
+  "ivory-chikankari-anarkali-set": {
+    "w": 1000,
+    "h": 1250,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "printed-cotton-kurta-dupatta": {
+    "w": 1000,
+    "h": 1500,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "magenta-gold-silk-saree": {
+    "w": 1000,
+    "h": 1500,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "aubergine-handloom-border-saree": {
+    "w": 1000,
+    "h": 1500,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "crochet-fringe-cover-up": {
+    "w": 1000,
+    "h": 1435,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "blush-tailored-joggers": {
+    "w": 1000,
+    "h": 1500,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "floral-wrap-midi-dress": {
+    "w": 1000,
+    "h": 665,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "stone-grey-shift-dress": {
+    "w": 1000,
+    "h": 1500,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "ruby-flared-maxi-dress": {
+    "w": 1000,
+    "h": 1201,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "plum-off-shoulder-dress": {
+    "w": 1000,
+    "h": 1425,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "scarlet-belted-midi-dress": {
+    "w": 1200,
+    "h": 1564,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "blush-ruffle-sleeve-blouse": {
+    "w": 1000,
+    "h": 1503,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  }
+}
