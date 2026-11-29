@@ -2,7 +2,8 @@
 /**
  * Post-build checks that guard SEO and quality. Fails CI on any problem.
  *  - every internal href/src/srcset resolves to a file in dist/
- *  - each page has exactly one <h1>, a canonical URL, a title (≤ 70) and description (70–165)
+ *  - each page has exactly one <h1>, a canonical URL, a title (≤ 70) and description (70 to 165)
+ *  - no em dashes anywhere in the published text (brand style)
  *  - every <img> has an alt attribute and explicit width/height (no layout shift)
  *  - all JSON-LD blocks parse
  *  - sitemap URLs all exist
@@ -44,6 +45,10 @@ for (const file of pages) {
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(json); } catch (e) { errors.push(`${rel}: invalid JSON-LD (${e.message})`); }
   }
+}
+// Brand style: no em dashes in anything we publish
+for (const file of walk(DIST).filter((f) => /\.(html|xml|txt|webmanifest|js)$/.test(f))) {
+  if (/\u2014|&mdash;|&#8212;/.test(readFileSync(file, 'utf8'))) errors.push(`${file.slice(DIST.length)}: contains an em dash`);
 }
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 for (const [, loc] of sitemap.matchAll(/<loc>https:\/\/daivelle\.com([^<]*)<\/loc>/g)) if (!resolves(loc)) errors.push(`sitemap: ${loc} missing`);
