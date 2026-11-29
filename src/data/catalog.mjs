@@ -6,8 +6,8 @@
  * Adding a product: copy an entry in PRODUCTS and change the fields.
  *   images   → names from src/assets/img/manifest.json (add new photos to
  *              scripts/optimize-images.mjs and run `npm run images`)
- *   price    → set a number (INR) to show it on the site and in Google
- *              results. Leave `null` to show "Price on request".
+ *   price    → optional number (INR). Shown on the site and in Google results
+ *              when set; leave `null` to show no price.
  *   stock    → "in" | "low" | "out"
  *   representative: true → photo is a styling reference, not Daivelle's own
  *              shoot. Replace with your own photography when available.
@@ -24,7 +24,7 @@ export const SITE = {
   email: 'nidhijayantchauhan@gmail.com',
   instagram: 'https://www.instagram.com/daivelle_the_everyday_edit',
   instagramHandle: '@daivelle_the_everyday_edit',
-  announcement: 'Discover Your Everyday Style — Explore the Collection',
+  announcement: 'Discover Your Everyday Style — Enquire on WhatsApp +91 78744 64819',
   description:
     'Daivelle — The Everyday Edit. Thoughtfully curated women’s fashion in India: embroidered kurta sets, sarees, dresses and everyday essentials. Enquire and order on WhatsApp.'
 };
@@ -37,33 +37,6 @@ export const CATEGORIES = {
   tops: { title: 'Tops & Blouses', plural: 'Tops & Blouses', blurb: 'Romantic blouses and everyday tops that pair with everything.' },
   bottoms: { title: 'Trousers', plural: 'Trousers', blurb: 'Relaxed, tailored trousers and joggers for women.' },
   layers: { title: 'Layers', plural: 'Layers', blurb: 'Light layers, cover-ups and crochet pieces to finish any look.' }
-};
-
-export const COLLECTIONS = {
-  'new-arrivals': {
-    title: 'New Arrivals',
-    blurb: 'Fresh pieces, just landed — the newest additions to your everyday edit.',
-    intro: 'The newest kurta sets, dresses and essentials at Daivelle. Each piece is chosen for comfort, quality fabric and the kind of detail that makes an ordinary day feel special.',
-    image: 'olive-embroidered-kurta-set-full-length'
-  },
-  'everyday-essentials': {
-    title: 'Everyday Essentials',
-    blurb: 'Soft, breathable staples you will reach for again and again.',
-    intro: 'Lightweight kurtas, easy dresses, relaxed trousers and soft layers — the comfortable women’s wardrobe essentials you will wear on repeat.',
-    image: 'daivelle-everyday-knits'
-  },
-  'contemporary-classics': {
-    title: 'Contemporary Classics',
-    blurb: 'Timeless silhouettes, quietly reimagined for the modern woman.',
-    intro: 'Silk sarees, anarkali sets and clean-lined dresses: timeless silhouettes reimagined for the modern Indian woman.',
-    image: 'magenta-gold-silk-saree'
-  },
-  trending: {
-    title: 'Trending Styles',
-    blurb: 'The pieces everyone is talking about this season.',
-    intro: 'The most-loved Daivelle styles of the season — the pieces our community keeps asking about.',
-    image: 'printed-cotton-kurta-dupatta'
-  }
 };
 
 export const PRODUCTS = [

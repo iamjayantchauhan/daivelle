@@ -5,7 +5,6 @@
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); };
   var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var WA = d.documentElement.getAttribute('data-wa');
 
   /* ---------- Mobile menu ---------- */
   var menu = $('.mobile-menu'), overlay = $('.drawer-overlay'), lastFocus;
@@ -19,23 +18,12 @@
     if (open) { lastFocus = d.activeElement; setTimeout(function () { var f = $('button, a', menu); f && f.focus(); }, 50); }
     else if (lastFocus) lastFocus.focus();
   }
-  function setFilters(open) {
-    var f = $('.filters'); if (!f) return;
-    f.classList.toggle('is-open', open); overlay.classList.toggle('is-open', open); d.body.classList.toggle('is-locked', open);
-  }
   if (menu && 'inert' in menu) menu.inert = true;
   d.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open-menu],[data-close-drawers],[data-sub-toggle],[data-open-filters]');
-    if (!t) return;
-    if (t.hasAttribute('data-open-menu')) setMenu(true);
-    else if (t.hasAttribute('data-open-filters')) setFilters(true);
-    else if (t.hasAttribute('data-close-drawers')) { setMenu(false); setFilters(false); }
-    else if (t.hasAttribute('data-sub-toggle')) {
-      var open = t.getAttribute('aria-expanded') !== 'true';
-      t.setAttribute('aria-expanded', String(open)); t.nextElementSibling.classList.toggle('is-open', open);
-    }
+    if (e.target.closest('[data-open-menu]')) setMenu(true);
+    else if (e.target.closest('[data-close-drawers]')) setMenu(false);
   });
-  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); setFilters(false); } });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
   /* ---------- Sticky header ---------- */
   var header = $('.header'), ticking = false;
@@ -43,15 +31,12 @@
   w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  /* ---------- Image loading state ---------- */
-  function hydrate(root) {
-    $$('.card__media', root).forEach(function (m) {
-      var img = $('.card__img--main', m); if (!img) return;
-      var done = function () { m.classList.add('is-loaded'); };
-      if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
-    });
-  }
-  hydrate();
+  /* ---------- Image loading state (removes shimmer) ---------- */
+  $$('.card__media').forEach(function (m) {
+    var img = $('.card__img--main', m); if (!img) return;
+    var done = function () { m.classList.add('is-loaded'); };
+    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
+  });
 
   /* ---------- Scroll reveal ---------- */
   var els = $$('.reveal, .reveal-img');
@@ -62,24 +47,6 @@
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
     els.forEach(function (el) { io.observe(el); });
   }
-
-  /* ---------- Tabs (home) ---------- */
-  $$('[role="tablist"][data-tabs]').forEach(function (list) {
-    var tabs = $$('[role="tab"]', list);
-    function select(tab) {
-      tabs.forEach(function (t) {
-        var on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-        var panel = d.getElementById(t.getAttribute('aria-controls'));
-        panel.hidden = !on;
-        if (on) $$('.reveal', panel).forEach(function (el) { el.classList.add('is-visible'); });
-      });
-    }
-    list.addEventListener('click', function (e) { var t = e.target.closest('[role="tab"]'); if (t) select(t); });
-    list.addEventListener('keydown', function (e) {
-      var i = tabs.indexOf(d.activeElement); if (i < 0) return;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; n.focus(); select(n); }
-    });
-  });
 
   /* ---------- Editorial parallax ---------- */
   var par = $$('[data-parallax]');
@@ -96,70 +63,15 @@
     w.addEventListener('scroll', function () { if (!pt) { pt = true; requestAnimationFrame(tick); } }, { passive: true });
   }
 
-  /* ---------- Shop filtering (pre-rendered cards) ---------- */
-  var grid = $('[data-shop-grid]'), form = $('#filters-form');
-  if (grid && form) {
-    var cards = $$('.card', grid);
-    var params = new URLSearchParams(location.search);
-    var q = $('#shop-q'), sort = $('#sort'), empty = $('[data-empty]');
-    ['category', 'collection', 'size'].forEach(function (n) {
-      params.getAll(n).forEach(function (v) { var el = form.querySelector('[name="' + n + '"][value="' + v.replace(/"/g, '') + '"]'); if (el) el.checked = true; });
-    });
-    if (params.get('instock') && form.instock) form.instock.checked = true;
-    if (params.get('q')) q.value = params.get('q');
-    if (params.get('sort')) sort.value = params.get('sort');
-
-    var apply = function () {
-      var fd = new FormData(form);
-      var cat = fd.getAll('category'), col = fd.getAll('collection'), size = fd.getAll('size'), instock = !!fd.get('instock');
-      var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      var shown = 0;
-      cards.forEach(function (c) {
-        var ds = c.dataset, ok = true;
-        if (cat.length && cat.indexOf(ds.category) < 0) ok = false;
-        if (ok && col.length && !col.some(function (x) { return ds.collections.split(' ').indexOf(x) >= 0; })) ok = false;
-        if (ok && size.length && !size.some(function (x) { return ds.sizes.split('|').indexOf(x) >= 0; })) ok = false;
-        if (ok && instock && ds.stock === 'out') ok = false;
-        if (ok && terms.length) ok = terms.every(function (t) { return ds.search.indexOf(t.replace(/s$/, '')) >= 0; });
-        c.hidden = !ok; if (ok) shown++;
-      });
-      var key = sort.value;
-      var sorted = cards.slice().sort(function (a, b) {
-        if (key === 'popular') return b.dataset.pop - a.dataset.pop;
-        if (key === 'name') return a.dataset.name.localeCompare(b.dataset.name);
-        return b.dataset.added.localeCompare(a.dataset.added);
-      });
-      var current = $$('.card', grid);
-      // Only touch the DOM when the order really changes (avoids repaint / late LCP on load)
-      if (sorted.some(function (c, i) { return c !== current[i]; })) sorted.forEach(function (c) { grid.appendChild(c); });
-      empty.hidden = shown > 0;
-      $$('[data-result-count]').forEach(function (el) { el.textContent = shown + (shown === 1 ? ' piece' : ' pieces'); });
-      var active = cat.length + col.length + size.length + (instock ? 1 : 0);
-      var badge = $('[data-filter-badge]'); if (badge) { badge.textContent = active; badge.hidden = !active; }
-      var sp = new URLSearchParams();
-      cat.forEach(function (v) { sp.append('category', v); }); col.forEach(function (v) { sp.append('collection', v); });
-      size.forEach(function (v) { sp.append('size', v); }); if (instock) sp.set('instock', '1');
-      if (q.value.trim()) sp.set('q', q.value.trim()); if (key !== 'latest') sp.set('sort', key);
-      history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : ''));
-    };
-    form.addEventListener('change', apply);
-    form.addEventListener('submit', function (e) { e.preventDefault(); apply(); setFilters(false); });
-    sort.addEventListener('change', apply);
-    var qt; q.addEventListener('input', function () { clearTimeout(qt); qt = setTimeout(apply, 200); });
-    $$('[data-clear-all]').forEach(function (b) { b.addEventListener('click', function () { form.reset(); q.value = ''; apply(); }); });
-    if (location.hash === '#search') q.focus();
-    apply();
-  }
-
-  /* ---------- Product page: gallery + enquiry builder ---------- */
+  /* ---------- Product gallery ---------- */
   var pdp = $('[data-pdp]');
   if (pdp) {
     var main = $('[data-main-img]', pdp), zoom = $('[data-zoom]', pdp), thumbs = $$('[data-thumb]', pdp), idx = 0;
     var go = function (i) {
       if (!thumbs.length) return;
       idx = (i + thumbs.length) % thumbs.length;
-      var t = thumbs[idx], pic = main.parentElement;
-      $('source', pic).srcset = t.dataset.avif; main.srcset = t.dataset.webp; main.src = t.dataset.src; main.alt = t.dataset.alt;
+      var t = thumbs[idx];
+      $('source', main.parentElement).srcset = t.dataset.avif; main.srcset = t.dataset.webp; main.src = t.dataset.src; main.alt = t.dataset.alt;
       thumbs.forEach(function (x, j) { x.setAttribute('aria-current', String(j === idx)); });
     };
     pdp.addEventListener('click', function (e) {
@@ -178,21 +90,6 @@
     var sx = null;
     zoom && zoom.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
     zoom && zoom.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
-
-    var state = { color: pdp.dataset.color || '', size: pdp.dataset.size || '' };
-    var link = $('[data-enquire]', pdp);
-    var update = function () {
-      var msg = 'Hello Daivelle! I’m interested in the ' + pdp.dataset.name +
-        (state.color ? ' in ' + state.color : '') + (state.size ? ', size ' + state.size : '') +
-        '. Is it available?\n' + location.origin + location.pathname;
-      link.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-    };
-    pdp.addEventListener('click', function (e) {
-      var c = e.target.closest('[data-color]'), s = e.target.closest('[data-size]');
-      if (c) { state.color = c.dataset.color; $$('[data-color]', pdp).forEach(function (b) { b.setAttribute('aria-checked', String(b === c)); }); $('[data-color-name]', pdp).textContent = state.color; update(); }
-      if (s && !s.disabled) { state.size = s.dataset.size; $$('[data-size]', pdp).forEach(function (b) { b.setAttribute('aria-checked', String(b === s)); }); update(); }
-    });
-    if (link) update();
   }
 
   /* ---------- Contact form → email / WhatsApp ---------- */
@@ -223,7 +120,7 @@
     });
     $('[data-wa-send]').addEventListener('click', function () {
       if (!validate()) return;
-      w.open('https://wa.me/' + WA + '?text=' + encodeURIComponent('Hello Daivelle!\n\n' + body()), '_blank', 'noopener');
+      w.open('https://wa.me/917874464819?text=' + encodeURIComponent('Hello Daivelle!\n\n' + body()), '_blank', 'noopener');
       status.textContent = 'Opening WhatsApp with your message ready to send…';
     });
   }
