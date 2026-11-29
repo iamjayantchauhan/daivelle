@@ -669,3 +669,9 @@ picture { display: contents; }
 .footer__social .icon { width: 18px; height: 18px; }
 .footer__copy { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgba(248,245,240,.12); font-size: .75rem; letter-spacing: .06em; color: rgba(248,245,240,.6); }
 .footer__copy a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Spotlight: two-photo layout ---------- */
+.spotlight__gallery--duo { grid-template-columns: 1fr 1fr; align-items: start; }
+.spotlight__gallery--duo img { aspect-ratio: 2/3; height: auto; }
+.spotlight__gallery--duo picture:first-child img { grid-column: 1; grid-row: 1; }
+.spotlight__gallery--duo picture:last-child img { grid-column: 2; grid-row: 1; margin-top: 18%; }

@@ -309,15 +309,15 @@ const pages = []; // [path, lastmod, images[]]
 /* ================================================================ HOME */
 {
   const featured = [...PRODUCTS].filter((p) => p.stock !== 'out').sort(byPop).slice(0, 8);
-  const spot = PRODUCTS.find((p) => p.id === 'olive-embroidered-kurta-set');
+  const spot = PRODUCTS.find((p) => p.id === 'sage-floral-anarkali-kurta-set');
   const heroSizes = '(min-width: 960px) 52vw, 100vw';
-  const insta = ['daivelle-olive-ethnic-set-campaign', 'ivory-chikankari-anarkali-set', 'olive-kurta-floral-embroidery-detail', 'scarlet-belted-midi-dress', 'printed-cotton-kurta-dupatta', 'magenta-gold-silk-saree'];
+  const insta = ['lilac-floral-kurta-set', 'ivory-chikankari-anarkali-set', 'rose-pink-brocade-suit', 'sage-floral-anarkali-kurta-set-garden', 'marigold-lehenga-dupatta', 'blush-pink-embroidered-suit'];
 
   const body = `
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__grid">
     <div class="hero__content">
-      <span class="eyebrow">Women’s Everyday &amp; Ethnic Fashion</span>
+      <span class="eyebrow">Indian Ethnic Wear for Women</span>
       <h1 class="display" id="hero-title" style="margin-top:1.5rem"><span class="reveal-line"><span>Style That</span></span><span class="reveal-line"><span>Feels Like <em>You.</em></span></span></h1>
       <p class="hero__text">Discover thoughtfully curated styles designed to make every day effortlessly beautiful.</p>
       <div class="hero__ctas">
@@ -325,7 +325,7 @@ const pages = []; // [path, lastmod, images[]]
         <a class="btn btn--secondary-hero" href="/about">Our Story</a>
       </div>
       <div class="hero__index">
-        <div><b>Kurta Sets</b>Everyday ethnic</div><div><b>Sarees</b>Modern heirlooms</div><div><b>Dresses</b>Effortless ease</div>
+        <div><b>Kurta Sets</b>Everyday ease</div><div><b>Anarkalis</b>Graceful flare</div><div><b>Lehengas</b>Celebration ready</div>
       </div>
     </div>
     <div class="hero__media">
@@ -342,8 +342,8 @@ const pages = []; // [path, lastmod, images[]]
   <div class="container">
     <div class="story">
       <div class="story__media">
-        ${pic('daivelle-boutique-rail', { sizes: '(min-width: 960px) 45vw, 100vw', cls: 'story__img-main reveal-img', alt: 'Warm-toned women’s clothing on a boutique rail', style: 'object-position:30% center' })}
-        ${pic('olive-kurta-floral-embroidery-detail', { sizes: '(min-width: 960px) 20vw, 1px', cls: 'story__img-inset reveal-img', alt: 'Close-up of rust and ivory floral thread embroidery' })}
+        ${pic('blush-pink-embroidered-suit', { sizes: '(min-width: 960px) 45vw, 100vw', cls: 'story__img-main reveal-img', alt: 'Woman in a blush pink embroidered suit with dupatta in a heritage haveli', style: 'object-position:center 30%' })}
+        ${pic('sage-floral-anarkali-kurta-set-garden', { sizes: '(min-width: 960px) 20vw, 1px', cls: 'story__img-inset reveal-img', alt: 'Sage floral anarkali kurta set with white pants' })}
       </div>
       <div class="story__body">
         <img class="story__mono reveal" src="${imgUrl('daivelle-monogram.webp')}" alt="" width="64" height="49" loading="lazy">
@@ -371,20 +371,18 @@ const pages = []; // [path, lastmod, images[]]
 <section class="section section--beige" aria-labelledby="spot-title">
   <div class="container">
     <div class="spotlight">
-      <div class="spotlight__gallery">
-        ${pic('olive-embroidered-kurta-set-full-length', { sizes: '(min-width: 960px) 26vw, 56vw', cls: 'spotlight__main reveal-img', alt: 'Daivelle Olive Embroidered Kurta Set with matching palazzo pants, full length', style: 'object-position:center top' })}
-        ${pic('olive-kurta-square-neckline-detail', { sizes: '(min-width: 960px) 18vw, 38vw', cls: 'spotlight__detail reveal', alt: 'Stylish square neckline with printed border' })}
-        ${pic('olive-kurta-floral-embroidery-detail', { sizes: '(min-width: 960px) 18vw, 38vw', cls: 'spotlight__detail reveal', alt: 'Beautiful floral embroidered work' })}
-        ${pic('olive-printed-palazzo-detail', { sizes: '(min-width: 960px) 18vw, 38vw', cls: 'spotlight__detail reveal', alt: 'Matching printed palazzo pants' })}
+      <div class="spotlight__gallery spotlight__gallery--duo">
+        ${pic('sage-floral-anarkali-kurta-set', { sizes: '(min-width: 960px) 26vw, 50vw', cls: 'reveal-img', alt: 'Sage floral anarkali kurta set with ivory lace neckline, worn on a heritage veranda' })}
+        ${pic('sage-floral-anarkali-kurta-set-garden', { sizes: '(min-width: 960px) 26vw, 50vw', cls: 'reveal-img', alt: 'Sage floral anarkali kurta set with white pants, in a garden' })}
       </div>
       <div>
         <span class="eyebrow reveal">Just Landed</span>
         <h2 class="h2 reveal" id="spot-title" style="margin:1rem 0 1.25rem">Grace in <em>every detail.</em></h2>
-        <p class="lede reveal">The ${esc(spot.name)} — a sleeveless straight kurta with floral thread-work, paired with matching printed palazzo pants. Lightweight, effortless, made for all-day comfort.</p>
+        <p class="lede reveal">The ${esc(spot.name)} — a flared sage anarkali scattered with coral florals, finished with an ivory lace neckline and paired with crisp white pants. Light, graceful, made for every day.</p>
         <ul class="spotlight__features">
-          <li class="reveal"><span class="num">i.</span><div><b>Stylish Neck Design</b><span>A square neckline framed by a delicate printed border.</span></div></li>
-          <li class="reveal"><span class="num">ii.</span><div><b>Beautiful Embroidered Work</b><span>Rust and ivory florals bloom down the front panel.</span></div></li>
-          <li class="reveal"><span class="num">iii.</span><div><b>Matching Palazzo Pants</b><span>Olive green · Sizes L, XL, XXL.</span></div></li>
+          <li class="reveal"><span class="num">i.</span><div><b>Lace V-Neckline</b><span>Ivory lace trim frames the neckline beautifully.</span></div></li>
+          <li class="reveal"><span class="num">ii.</span><div><b>Coral Block-Print Florals</b><span>Soft florals scattered across a flared anarkali.</span></div></li>
+          <li class="reveal"><span class="num">iii.</span><div><b>Crisp White Pants</b><span>Sage green · Sizes S to XXL.</span></div></li>
         </ul>
         <div class="spotlight__ctas reveal">
           <a class="btn btn--wa" href="${wa(enquiry(spot))}" target="_blank" rel="noopener">${icon('whatsapp')} Enquire on WhatsApp</a>
@@ -399,15 +397,15 @@ const pages = []; // [path, lastmod, images[]]
   <div class="container">
     <div class="editorial">
       <div class="editorial__panel">
-        ${pic('aubergine-handloom-border-saree', { sizes: '(min-width: 900px) 56vw, 100vw', alt: 'Woman in an aubergine handloom saree', style: 'object-position:center 20%', attrs: 'data-parallax' })}
+        ${pic('rose-pink-brocade-suit', { sizes: '(min-width: 900px) 56vw, 100vw', alt: 'Woman in a rose pink brocade suit with gold-bordered dupatta', style: 'object-position:center 30%', attrs: 'data-parallax' })}
         <div class="editorial__text reveal"><span class="eyebrow eyebrow--plain" style="color:var(--beige)">Chapter One</span><h2 style="margin-top:.75rem">Everyday, <em>Elevated.</em></h2><p>Heirloom textures, worn with a modern ease.</p></div>
       </div>
       <div class="editorial__panel">
-        ${pic('floral-wrap-midi-dress', { sizes: '(min-width: 900px) 40vw, 100vw', alt: 'Ivory floral wrap midi dress in motion', attrs: 'data-parallax' })}
+        ${pic('marigold-lehenga-dupatta', { sizes: '(min-width: 900px) 40vw, 100vw', alt: 'Woman in a marigold lehenga with peach dupatta before a palace', style: 'object-position:center 25%', attrs: 'data-parallax' })}
         <div class="editorial__text reveal"><span class="eyebrow eyebrow--plain" style="color:var(--beige)">Chapter Two</span><h2 style="margin-top:.75rem">Effortless Looks. <em>Endless Possibilities.</em></h2></div>
       </div>
       <div class="editorial__panel editorial__panel--text">
-        <div class="editorial__text reveal"><span class="eyebrow">Chapter Three</span><h2 style="margin-top:1rem">Your Style. <em>Your Story.</em></h2><p>Mix a kurta with denim, a saree with a crisp shirt, a wrap dress with a crochet layer. Daivelle is made to be made yours.</p></div>
+        <div class="editorial__text reveal"><span class="eyebrow">Chapter Three</span><h2 style="margin-top:1rem">Your Style. <em>Your Story.</em></h2><p>Pair a kurta with your favourite jhumkas, drape a dupatta your way, or dress a lehenga up or down. Daivelle is made to be made yours.</p></div>
       </div>
     </div>
   </div>
@@ -447,23 +445,23 @@ const pages = []; // [path, lastmod, images[]]
 
   writeOut('index.html', layout({
     path: '/', active: 'home',
-    title: 'Daivelle — The Everyday Edit | Kurta Sets, Sarees & Dresses',
-    description: 'Daivelle — The Everyday Edit: thoughtfully curated women’s fashion in India. Embroidered kurta sets, sarees and dresses. Enquire on WhatsApp.',
+    title: 'Daivelle — The Everyday Edit | Kurta Sets, Suits & Anarkalis',
+    description: 'Daivelle — The Everyday Edit: thoughtfully curated Indian ethnic wear for women. Kurta sets, suits, anarkalis and lehengas. Enquire on WhatsApp.',
     preload: `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset('daivelle-hero-ivory-anarkali', 'avif')}" imagesizes="${heroSizes}" fetchpriority="high">`,
     ld: [organization, website, faqLd(FAQS), itemList(featured)],
     body
   }));
-  pages.push(['/', TODAY, ['daivelle-hero-ivory-anarkali', 'olive-embroidered-kurta-set-full-length']]);
+  pages.push(['/', TODAY, ['daivelle-hero-ivory-anarkali', 'sage-floral-anarkali-kurta-set']]);
 }
 
 /* ================================================================ COLLECTION (single lookbook page) */
 {
   const list = [...PRODUCTS].sort(byNewest);
   const crumbs = [['Home', '/'], ['Collection', '/shop']];
-  const description = 'The Daivelle collection: embroidered kurta sets, kurtas, sarees, dresses and everyday essentials for women. Enquire on WhatsApp for any piece.';
+  const description = 'The Daivelle collection of Indian ethnic wear: kurta sets, suits with dupatta, anarkalis and lehengas for women. Enquire on WhatsApp for any piece.';
   writeOut('shop.html', layout({
     path: '/shop', active: 'shop',
-    title: 'The Collection — Kurta Sets, Sarees & Dresses | Daivelle',
+    title: 'The Collection — Kurta Sets, Suits & Lehengas | Daivelle',
     description,
     ld: [breadcrumbs(crumbs), { '@type': 'CollectionPage', name: 'The Daivelle Collection', url: abs('/shop'), description, isPartOf: { '@id': SITE.url + '/#website' }, mainEntity: itemList(list) }],
     body: `
@@ -478,8 +476,8 @@ const pages = []; // [path, lastmod, images[]]
 <section class="section section--sand" aria-label="About the collection">
   <div class="container seo-copy">
     <span class="eyebrow eyebrow--plain">Daivelle · The Everyday Edit</span>
-    <h2 class="h3" style="margin:1rem 0">Everyday fashion for women, thoughtfully curated</h2>
-    <p>Daivelle brings together embroidered kurta sets with palazzos, printed cotton kurtas, silk and handloom-inspired sarees, wrap and midi dresses and soft everyday layers. Every piece is chosen for comfort, quality fabric and the small details that make getting dressed a pleasure.</p>
+    <h2 class="h3" style="margin:1rem 0">Indian ethnic wear for women, thoughtfully curated</h2>
+    <p>Daivelle brings together printed and embroidered kurta sets, elegant suits with dupattas, flowing anarkalis and celebration-ready lehengas. Every piece is chosen for comfort, quality fabric and the small details that make getting dressed a pleasure.</p>
     <a class="btn btn--wa mt-2" href="${wa('Hello Daivelle! I’d like to know more about your collection.')}" target="_blank" rel="noopener">${icon('whatsapp')} Enquire on WhatsApp</a>
   </div>
 </section>`
@@ -550,7 +548,7 @@ for (const p of PRODUCTS) {
 writeOut('about.html', layout({
   path: '/about', active: 'about',
   title: 'About Daivelle — The Everyday Edit | Our Story & Philosophy',
-  description: 'Discover Daivelle’s story: thoughtfully curated everyday and ethnic fashion for women who value simplicity, comfort, confidence and timeless elegance.',
+  description: 'Discover Daivelle’s story: thoughtfully curated Indian ethnic wear for women who value simplicity, comfort, confidence and timeless elegance.',
   preload: `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset('daivelle-hero-ivory-anarkali', 'avif')}" imagesizes="100vw" fetchpriority="high">`,
   ld: [{ '@type': 'AboutPage', name: 'About Daivelle', url: abs('/about'), about: { '@id': ORG_ID } }, breadcrumbs([['Home', '/'], ['About Us', '/about']]), organization],
   body: `
@@ -570,12 +568,12 @@ writeOut('about.html', layout({
 </section>
 <section class="section section--sand" aria-labelledby="story-h">
   <div class="container"><div class="split">
-    <div class="split__media">${pic('daivelle-boutique-rail', { sizes: '(min-width: 900px) 45vw, 100vw', cls: 'reveal-img', alt: 'Women’s clothing in warm tones on a boutique rail', style: 'object-position:30% center' })}</div>
+    <div class="split__media">${pic('wine-brocade-kurta-set', { sizes: '(min-width: 900px) 45vw, 100vw', cls: 'reveal-img', alt: 'Woman in a wine brocade kurta set in a heritage haveli', style: 'object-position:center 30%' })}</div>
     <div class="split__body">
       <span class="eyebrow reveal">Our Story</span>
       <h2 class="h2 reveal" id="story-h" style="margin:1rem 0 1.5rem">The Art of <em>Everyday</em> Dressing.</h2>
       <p class="reveal">At Daivelle, we believe style should feel effortless. Our collections are thoughtfully curated for women who appreciate simplicity, confidence, and timeless elegance.</p>
-      <p class="reveal">Daivelle — The Everyday Edit — began with a simple question: why should feeling beautiful be saved for special occasions? We set out to curate pieces that bring a little grace to ordinary days: an embroidered kurta set for the office, a soft saree for a family lunch, an easy dress for the weekend.</p>
+      <p class="reveal">Daivelle — The Everyday Edit — began with a simple question: why should feeling beautiful be saved for special occasions? We set out to curate pieces that bring a little grace to ordinary days: a printed kurta set for the office, a graceful anarkali for a family lunch, a festive suit for the weekend.</p>
       <p class="reveal">From everyday essentials to statement pieces, discover fashion that fits beautifully into your everyday life.</p>
     </div>
   </div></div>
@@ -592,7 +590,7 @@ writeOut('about.html', layout({
 </section>
 <section class="section section--beige" aria-labelledby="vision-h">
   <div class="container"><div class="split split--rev">
-    <div class="split__media">${pic('olive-embroidered-kurta-set', { sizes: '(min-width: 900px) 45vw, 100vw', cls: 'reveal-img', alt: 'The Daivelle Olive Embroidered Kurta Set' })}</div>
+    <div class="split__media">${pic('lilac-floral-kurta-set', { sizes: '(min-width: 900px) 45vw, 100vw', cls: 'reveal-img', alt: 'Lilac floral kurta set with dupatta' })}</div>
     <div class="split__body">
       <span class="eyebrow reveal">Our Vision</span>
       <h2 class="h2 reveal" id="vision-h" style="margin:1rem 0 1.5rem">Timeless, <em>wearable,</em> yours.</h2>
@@ -610,7 +608,7 @@ writeOut('about.html', layout({
   </div>
 </section>`
 }));
-pages.push(['/about', TODAY, ['daivelle-boutique-rail']]);
+pages.push(['/about', TODAY, ['wine-brocade-kurta-set']]);
 
 /* ================================================================ CONTACT */
 const contactCard = (href, ic, label, value, ext) => `<a class="contact-card reveal" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="contact-card__icon">${icon(ic)}</span><span><small>${label}</small><strong>${value}</strong></span>${icon('arrow', 'icon--arrow')}</a>`;
