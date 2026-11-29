@@ -1,5 +1,5 @@
 /**
- * DAIVELLE — site configuration & catalogue
+ * DAIVELLE: site configuration & catalogue
  * ------------------------------------------
  * Single source of truth for every page. Edit here, then run `npm run build`.
  * Daivelle shows Indian ethnic wear only: kurta sets, suits, anarkalis, lehengas.
@@ -25,9 +25,9 @@ export const SITE = {
   email: 'nidhijayantchauhan@gmail.com',
   instagram: 'https://www.instagram.com/daivelle_the_everyday_edit',
   instagramHandle: '@daivelle_the_everyday_edit',
-  announcement: 'Discover Your Everyday Style — Enquire on WhatsApp +91 78744 64819',
+  announcement: 'Discover Your Everyday Style · Enquire on WhatsApp +91 78744 64819',
   description:
-    'Daivelle — The Everyday Edit. Thoughtfully curated Indian ethnic wear for women: kurta sets, suits with dupatta, anarkalis and lehengas. Enquire on WhatsApp.'
+    'Daivelle, The Everyday Edit. Thoughtfully curated Indian ethnic wear for women: kurta sets, suits with dupatta, anarkalis and lehengas. Enquire on WhatsApp.'
 };
 
 export const CATEGORIES = {
@@ -71,7 +71,7 @@ export const PRODUCTS = [
     badge: 'New Arrival',
     images: ['lilac-floral-kurta-set'],
     description:
-      'A straight kurta in a delicate lilac floral print with embroidered placket detailing, matching pants and a soft printed dupatta — fresh, light and made for long days.',
+      'A straight kurta in a delicate lilac floral print with embroidered placket detailing, matching pants and a soft printed dupatta. Fresh, light and made for long days.',
     details: ['Three-piece set: kurta, pants and dupatta', 'Embroidered placket and neckline', 'Straight fit, calf length', 'Printed dupatta with tassel edges'],
     fabric: 'Cotton blend',
     care: 'Gentle hand wash in cold water. Dry in shade.',
@@ -110,7 +110,7 @@ export const PRODUCTS = [
     stock: 'in',
     images: ['blush-pink-embroidered-suit'],
     description:
-      'A tonal blush suit with shimmering embroidered stripes, straight pants and a soft matching dupatta — understated, luminous and perfect for day functions.',
+      'A tonal blush suit with shimmering embroidered stripes, straight pants and a soft matching dupatta. Understated, luminous and perfect for day functions.',
     details: ['Three-piece set: kurta, pants and dupatta', 'Tonal embroidered stripes', 'Straight-cut kurta', 'Matching sheer dupatta'],
     fabric: 'Chanderi blend',
     care: 'Dry clean recommended.',
@@ -168,7 +168,7 @@ export const PRODUCTS = [
     stock: 'in',
     images: ['printed-cotton-kurta-dupatta'],
     description:
-      'A joyful printed cotton kurta with a contrasting emerald dupatta — easy enough for a weekday, bright enough for a weekend lunch.',
+      'A joyful printed cotton kurta with a contrasting emerald dupatta, easy enough for a weekday, bright enough for a weekend lunch.',
     details: ['Straight fit, calf length', 'Contrast emerald dupatta', 'Three-quarter sleeves'],
     fabric: 'Cotton',
     care: 'Machine wash cold, gentle cycle. Wash dark colours separately.',
@@ -187,7 +187,7 @@ export const PRODUCTS = [
     stock: 'in',
     images: ['marigold-lehenga-dupatta'],
     description:
-      'A sunny marigold lehenga with a peach dupatta and delicate embellishment — made for haldi mornings, mehendi afternoons and festive gatherings.',
+      'A sunny marigold lehenga with a peach dupatta and delicate embellishment, made for haldi mornings, mehendi afternoons and festive gatherings.',
     details: ['Flared lehenga skirt', 'Embellished blouse', 'Ombré peach dupatta'],
     fabric: 'Georgette',
     care: 'Dry clean only.',
@@ -220,6 +220,6 @@ export const FAQS = [
   ['How do I order from Daivelle?', 'Simply message us on WhatsApp at +91 78744 64819 or on Instagram with the piece you love. We confirm availability, sizing, price and delivery details with you personally before you pay.'],
   ['What sizes are available?', 'Sizes vary by piece and are listed on every product page. Not sure of your size? Message us and we’ll help you choose.'],
   ['How does delivery work?', 'Share your pin code when you enquire and we’ll confirm delivery options, charges and timelines for your location before you place your order.'],
-  ['What kind of clothing does Daivelle offer?', 'Daivelle curates Indian ethnic wear for women: kurta sets, suits with dupattas, anarkalis and lehengas — chosen for comfort, quality fabric and timeless style.'],
+  ['What kind of clothing does Daivelle offer?', 'Daivelle curates Indian ethnic wear for women: kurta sets, suits with dupattas, anarkalis and lehengas, chosen for comfort, quality fabric and timeless style.'],
   ['Where can I see the latest arrivals?', 'Browse our Collection page and follow @daivelle_the_everyday_edit on Instagram, where every new piece appears first.']
 ];

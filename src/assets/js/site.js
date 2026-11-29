@@ -1,4 +1,4 @@
-/* DAIVELLE — progressive enhancement. All content is pre-rendered; this only adds interaction. */
+/* DAIVELLE: progressive enhancement. All content is pre-rendered; this only adds interaction. */
 (function () {
   'use strict';
   var d = document, w = window;
@@ -111,7 +111,7 @@
       });
       return ok;
     };
-    var body = function () { var f = cf.elements; return 'Name: ' + f.name.value.trim() + '\nEmail: ' + f.email.value.trim() + '\nPhone: ' + (f.phone.value.trim() || '—') + '\n\n' + f.message.value.trim(); };
+    var body = function () { var f = cf.elements; return 'Name: ' + f.name.value.trim() + '\nEmail: ' + f.email.value.trim() + '\nPhone: ' + (f.phone.value.trim() || 'Not provided') + '\n\n' + f.message.value.trim(); };
     var status = $('.form__status');
     cf.addEventListener('submit', function (e) {
       e.preventDefault(); if (!validate()) return;

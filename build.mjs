@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * DAIVELLE static site build — zero dependencies (Node ≥ 20).
+ * DAIVELLE static site build: zero dependencies (Node ≥ 20).
  *   node build.mjs            → writes ./dist
  *
  * A simple, informational lookbook: every page is fully pre-rendered HTML
@@ -117,7 +117,7 @@ const organization = {
   '@type': 'Organization',
   '@id': ORG_ID,
   name: SITE.name,
-  alternateName: `${SITE.name} — ${SITE.tagline}`,
+  alternateName: `${SITE.name} · ${SITE.tagline}`,
   slogan: SITE.tagline,
   url: SITE.url + '/',
   logo: { '@type': 'ImageObject', url: abs('/assets/icons/icon-512.png'), width: 512, height: 512 },
@@ -172,7 +172,7 @@ function header(active) {
     <div class="header__left">
       <button class="icon-btn header__menu-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" data-open-menu>${icon('menu')}</button>
     </div>
-    <a class="logo" href="/" aria-label="Daivelle — The Everyday Edit, home">
+    <a class="logo" href="/" aria-label="Daivelle, The Everyday Edit, home">
       <img class="logo__mark" src="${imgUrl('daivelle-monogram.webp')}" alt="" width="30" height="23">
       <span class="logo__word">DAIVELLE</span>
       <span class="logo__tag">The Everyday Edit</span>
@@ -286,7 +286,7 @@ function card(p, i = 0, headingLevel = 3, eagerCount = 0) {
 <article class="card${eager ? '' : ' reveal'}" style="--i:${i % 4}">
   <a class="card__link" href="${productUrl(p)}">
     <div class="card__media">
-      ${pic(p.images[0], { sizes: CARD_SIZES, cls: 'card__img card__img--main', eager, priority: eager && i < 2, alt: `${p.name} — ${CATEGORIES[p.category].title} by Daivelle` })}${alt}
+      ${pic(p.images[0], { sizes: CARD_SIZES, cls: 'card__img card__img--main', eager, priority: eager && i < 2, alt: `${p.name}, ${CATEGORIES[p.category].title.toLowerCase()} by Daivelle` })}${alt}
       ${p.badge ? `<span class="card__badge">${esc(p.badge)}</span>` : ''}
     </div>
     <div class="card__body">
@@ -329,7 +329,7 @@ const pages = []; // [path, lastmod, images[]]
       </div>
     </div>
     <div class="hero__media">
-      ${pic('daivelle-hero-ivory-anarkali', { sizes: heroSizes, cls: 'hero__img', alt: 'Woman in a flowing ivory chikankari anarkali with a sheer gold-edged dupatta — Daivelle, The Everyday Edit', eager: true, priority: true })}
+      ${pic('daivelle-hero-ivory-anarkali', { sizes: heroSizes, cls: 'hero__img', alt: 'Woman in a flowing ivory chikankari anarkali with a sheer gold-edged dupatta by Daivelle, The Everyday Edit', eager: true, priority: true })}
     </div>
   </div>
 </section>
@@ -378,7 +378,7 @@ const pages = []; // [path, lastmod, images[]]
       <div>
         <span class="eyebrow reveal">Just Landed</span>
         <h2 class="h2 reveal" id="spot-title" style="margin:1rem 0 1.25rem">Grace in <em>every detail.</em></h2>
-        <p class="lede reveal">The ${esc(spot.name)} — a flared sage anarkali scattered with coral florals, finished with an ivory lace neckline and paired with crisp white pants. Light, graceful, made for every day.</p>
+        <p class="lede reveal">The ${esc(spot.name)}: a flared sage anarkali scattered with coral florals, finished with an ivory lace neckline and paired with crisp white pants. Light, graceful, made for every day.</p>
         <ul class="spotlight__features">
           <li class="reveal"><span class="num">i.</span><div><b>Lace V-Neckline</b><span>Ivory lace trim frames the neckline beautifully.</span></div></li>
           <li class="reveal"><span class="num">ii.</span><div><b>Coral Block-Print Florals</b><span>Soft florals scattered across a flared anarkali.</span></div></li>
@@ -445,8 +445,8 @@ const pages = []; // [path, lastmod, images[]]
 
   writeOut('index.html', layout({
     path: '/', active: 'home',
-    title: 'Daivelle — The Everyday Edit | Kurta Sets, Suits & Anarkalis',
-    description: 'Daivelle — The Everyday Edit: thoughtfully curated Indian ethnic wear for women. Kurta sets, suits, anarkalis and lehengas. Enquire on WhatsApp.',
+    title: 'Daivelle · The Everyday Edit | Kurta Sets, Suits & Anarkalis',
+    description: 'Daivelle, The Everyday Edit: thoughtfully curated Indian ethnic wear for women. Kurta sets, suits, anarkalis and lehengas. Enquire on WhatsApp.',
     preload: `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset('daivelle-hero-ivory-anarkali', 'avif')}" imagesizes="${heroSizes}" fetchpriority="high">`,
     ld: [organization, website, faqLd(FAQS), itemList(featured)],
     body
@@ -461,14 +461,14 @@ const pages = []; // [path, lastmod, images[]]
   const description = 'The Daivelle collection of Indian ethnic wear: kurta sets, suits with dupatta, anarkalis and lehengas for women. Enquire on WhatsApp for any piece.';
   writeOut('shop.html', layout({
     path: '/shop', active: 'shop',
-    title: 'The Collection — Kurta Sets, Suits & Lehengas | Daivelle',
+    title: 'The Collection: Kurta Sets, Suits & Lehengas | Daivelle',
     description,
     ld: [breadcrumbs(crumbs), { '@type': 'CollectionPage', name: 'The Daivelle Collection', url: abs('/shop'), description, isPartOf: { '@id': SITE.url + '/#website' }, mainEntity: itemList(list) }],
     body: `
 <header class="page-hero container">
   ${crumbsHTML(crumbs)}
   <h1 class="h1">The <em>Collection</em></h1>
-  <p class="lede">Thoughtfully curated pieces for every day — from easy essentials to quiet statements. Love something? Message us on WhatsApp.</p>
+  <p class="lede">Thoughtfully curated pieces for every day, from easy essentials to quiet statements. Love something? Message us on WhatsApp.</p>
 </header>
 <div class="container" style="padding-bottom:var(--section)">
   <div class="grid grid--4">${list.map((p, i) => card(p, i, 2, 2)).join('')}</div>
@@ -504,7 +504,7 @@ for (const p of PRODUCTS) {
 <div class="container">
   <section class="pdp" data-pdp aria-label="Product details">
     <div class="gallery">
-      ${p.images.length > 1 ? `<div class="gallery__thumbs" aria-label="Product images">${p.images.map((n, i) => `<button class="gallery__thumb" type="button" aria-current="${i === 0}" aria-label="Show image ${i + 1} of ${p.images.length}" data-thumb data-avif="${srcset(n, 'avif')}" data-webp="${srcset(n, 'webp')}" data-src="${fallback(n)}" data-alt="${esc(p.name)} — view ${i + 1}">${pic(n, { sizes: '88px', alt: '' })}</button>`).join('')}</div>` : ''}
+      ${p.images.length > 1 ? `<div class="gallery__thumbs" aria-label="Product images">${p.images.map((n, i) => `<button class="gallery__thumb" type="button" aria-current="${i === 0}" aria-label="Show image ${i + 1} of ${p.images.length}" data-thumb data-avif="${srcset(n, 'avif')}" data-webp="${srcset(n, 'webp')}" data-src="${fallback(n)}" data-alt="${esc(p.name)}, view ${i + 1}">${pic(n, { sizes: '88px', alt: '' })}</button>`).join('')}</div>` : ''}
       <div class="gallery__main" data-zoom>
         ${pic(main, { sizes: gallerySizes, alt: `${p.name} by Daivelle`, eager: true, priority: true, attrs: 'data-main-img' })}
         ${p.images.length > 1 ? `<button class="gallery__nav gallery__nav--prev" type="button" aria-label="Previous image" data-gal-step="-1">${icon('arrow')}</button><button class="gallery__nav gallery__nav--next" type="button" aria-label="Next image" data-gal-step="1">${icon('arrow')}</button>` : ''}
@@ -533,7 +533,7 @@ for (const p of PRODUCTS) {
     <div class="grid grid--4 stagger">${related.map((x, i) => card(x, i)).join('')}</div>
   </div>
 </section>`;
-  const title = `${p.name} — ${p.colors[0].name} ${cat.title.replace(/s$/, '')} | Daivelle`;
+  const title = `${p.name}, ${p.colors[0].name} ${cat.title.replace(/s$/, '')} | Daivelle`;
   writeOut(`products/${p.id}.html`, layout({
     path: productUrl(p), active: 'shop', ogType: 'product', ogImage: largest(main),
     title: title.length > 68 ? `${p.name} | Daivelle` : title,
@@ -547,7 +547,7 @@ for (const p of PRODUCTS) {
 /* ================================================================ ABOUT */
 writeOut('about.html', layout({
   path: '/about', active: 'about',
-  title: 'About Daivelle — The Everyday Edit | Our Story & Philosophy',
+  title: 'About Daivelle · The Everyday Edit | Our Story & Philosophy',
   description: 'Discover Daivelle’s story: thoughtfully curated Indian ethnic wear for women who value simplicity, comfort, confidence and timeless elegance.',
   preload: `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset('daivelle-hero-ivory-anarkali', 'avif')}" imagesizes="100vw" fetchpriority="high">`,
   ld: [{ '@type': 'AboutPage', name: 'About Daivelle', url: abs('/about'), about: { '@id': ORG_ID } }, breadcrumbs([['Home', '/'], ['About Us', '/about']]), organization],
@@ -563,7 +563,7 @@ writeOut('about.html', layout({
   <div class="container">
     <img src="${imgUrl('daivelle-monogram.webp')}" alt="" width="70" height="54" style="margin:0 auto 1rem;mix-blend-mode:multiply" class="reveal" loading="lazy">
     <span class="eyebrow eyebrow--plain reveal">Our Philosophy</span>
-    <p class="big reveal">We believe the most beautiful wardrobe is the one you <em>actually live in</em> — pieces that feel effortless on a Tuesday morning and just as right at a Saturday celebration.</p>
+    <p class="big reveal">We believe the most beautiful wardrobe is the one you <em>actually live in</em>: pieces that feel effortless on a Tuesday morning and just as right at a Saturday celebration.</p>
   </div>
 </section>
 <section class="section section--sand" aria-labelledby="story-h">
@@ -573,7 +573,7 @@ writeOut('about.html', layout({
       <span class="eyebrow reveal">Our Story</span>
       <h2 class="h2 reveal" id="story-h" style="margin:1rem 0 1.5rem">The Art of <em>Everyday</em> Dressing.</h2>
       <p class="reveal">At Daivelle, we believe style should feel effortless. Our collections are thoughtfully curated for women who appreciate simplicity, confidence, and timeless elegance.</p>
-      <p class="reveal">Daivelle — The Everyday Edit — began with a simple question: why should feeling beautiful be saved for special occasions? We set out to curate pieces that bring a little grace to ordinary days: a printed kurta set for the office, a graceful anarkali for a family lunch, a festive suit for the weekend.</p>
+      <p class="reveal">Daivelle, The Everyday Edit, began with a simple question: why should feeling beautiful be saved for special occasions? We set out to curate pieces that bring a little grace to ordinary days: a printed kurta set for the office, a graceful anarkali for a family lunch, a festive suit for the weekend.</p>
       <p class="reveal">From everyday essentials to statement pieces, discover fashion that fits beautifully into your everyday life.</p>
     </div>
   </div></div>
@@ -583,7 +583,7 @@ writeOut('about.html', layout({
     <div class="section-head section-head--center"><span class="eyebrow eyebrow--plain reveal">Our Approach</span><h2 class="h2 reveal" id="pillars-h">Three things we <em>never</em> compromise on.</h2></div>
     <div class="pillars stagger">
       <div class="pillar reveal" style="--i:0"><span class="pillar__num">01</span><h3>Thoughtful Curation</h3><p>We edit, so you don’t have to. Every piece is chosen for its fabric, its fit and how easily it becomes part of your life.</p></div>
-      <div class="pillar reveal" style="--i:1"><span class="pillar__num">02</span><h3>Comfort, Always</h3><p>Lightweight, breathable fabrics and easy silhouettes — because true elegance begins with feeling at ease.</p></div>
+      <div class="pillar reveal" style="--i:1"><span class="pillar__num">02</span><h3>Comfort, Always</h3><p>Lightweight, breathable fabrics and easy silhouettes, because true elegance begins with feeling at ease.</p></div>
       <div class="pillar reveal" style="--i:2"><span class="pillar__num">03</span><h3>Grace in Detail</h3><p>A considered neckline, a hand-finished border, a bloom of embroidery. Small details that make a piece feel special.</p></div>
     </div>
   </div>
@@ -594,8 +594,8 @@ writeOut('about.html', layout({
     <div class="split__body">
       <span class="eyebrow reveal">Our Vision</span>
       <h2 class="h2 reveal" id="vision-h" style="margin:1rem 0 1.5rem">Timeless, <em>wearable,</em> yours.</h2>
-      <p class="reveal">We imagine a wardrobe built slowly and lovingly — fewer, better pieces that blend Indian craft with contemporary ease, and that you return to season after season.</p>
-      <p class="reveal">As Daivelle grows, our promise stays the same: thoughtful design, honest service, and clothes that make you feel like the best version of yourself — every single day.</p>
+      <p class="reveal">We imagine a wardrobe built slowly and lovingly: fewer, better pieces that blend Indian craft with contemporary ease, and that you return to season after season.</p>
+      <p class="reveal">As Daivelle grows, our promise stays the same: thoughtful design, honest service, and clothes that make you feel like the best version of yourself, every single day.</p>
       <a class="btn reveal mt-2" href="/shop">View the Collection</a>
     </div>
   </div></div>
@@ -614,14 +614,14 @@ pages.push(['/about', TODAY, ['wine-brocade-kurta-set']]);
 const contactCard = (href, ic, label, value, ext) => `<a class="contact-card reveal" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="contact-card__icon">${icon(ic)}</span><span><small>${label}</small><strong>${value}</strong></span>${icon('arrow', 'icon--arrow')}</a>`;
 writeOut('contact.html', layout({
   path: '/contact', active: 'contact',
-  title: 'Contact Daivelle — WhatsApp, Phone, Email & Instagram',
+  title: 'Contact Daivelle | WhatsApp, Phone, Email & Instagram',
   description: 'Contact Daivelle on WhatsApp or call +91 78744 64819, email us or message us on Instagram for sizing, styling and orders.',
   ld: [{ '@type': 'ContactPage', name: 'Contact Daivelle', url: abs('/contact'), about: { '@id': ORG_ID } }, breadcrumbs([['Home', '/'], ['Contact', '/contact']]), organization],
   body: `
 <header class="page-hero container">
   ${crumbsHTML([['Home', '/'], ['Contact', '/contact']])}
   <h1 class="h1">Let’s <em>talk.</em></h1>
-  <p class="lede">Questions about a piece, sizing or styling? We’d love to hear from you — the quickest way to reach us is WhatsApp.</p>
+  <p class="lede">Questions about a piece, sizing or styling? We’d love to hear from you. The quickest way to reach us is WhatsApp.</p>
 </header>
 <div class="container contact">
   <div>
@@ -634,7 +634,7 @@ writeOut('contact.html', layout({
   </div>
   <form class="form reveal" id="contact-form" data-email="${SITE.email}" novalidate>
     <h2>Send a <em style="color:var(--cocoa)">message</em></h2>
-    <p>Fill in the form and send it by email or WhatsApp — whichever you prefer.</p>
+    <p>Fill in the form and send it by email or WhatsApp, whichever you prefer.</p>
     <div class="field-row">
       <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required><p class="error" aria-live="polite"></p></div>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="error" aria-live="polite"></p></div>
@@ -701,7 +701,7 @@ ${[...new Set(imgs)].map((n) => `    <image:image><image:loc>${abs(largest(n))}<
 </urlset>
 `);
 writeOut('site.webmanifest', JSON.stringify({
-  name: 'Daivelle — The Everyday Edit', short_name: 'Daivelle', start_url: '/', display: 'standalone',
+  name: 'Daivelle · The Everyday Edit', short_name: 'Daivelle', start_url: '/', display: 'standalone',
   background_color: '#F8F5F0', theme_color: '#F8F5F0', lang: 'en-IN',
   icons: [{ src: '/assets/icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }]
 }, null, 2));
