@@ -81,7 +81,9 @@ const icon = (n, cls = '') => `<svg class="icon${cls ? ' ' + cls : ''}" viewBox=
 /* ---------------------------------------------------------------- images */
 // Content hash per image → long-lived immutable caching with safe updates.
 const VER = {};
-const v = (file) => (VER[file] ??= createHash('sha256').update(readFileSync(join(SRC, 'assets/img', file))).digest('hex').slice(0, 8));
+// Bump ASSET_SALT to force every image URL to change (e.g. after fixing server headers).
+const ASSET_SALT = '2';
+const v = (file) => (VER[file] ??= createHash('sha256').update(ASSET_SALT).update(readFileSync(join(SRC, 'assets/img', file))).digest('hex').slice(0, 8));
 const imgUrl = (file) => `/assets/img/${file}?v=${v(file)}`;
 function srcset(name, fmt) {
   const m = IMG[name]; if (!m) throw new Error('Unknown image: ' + name);
