@@ -31,8 +31,9 @@ for (const file of pages) {
   }
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) errors.push(`${rel}: ${h1} <h1> elements`);
-  const title = (html.match(/<title>(.*?)<\/title>/) || [])[1] || '';
-  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+  const decode = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const title = decode((html.match(/<title>(.*?)<\/title>/) || [])[1] || '');
+  const desc = decode((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '');
   if (!title || title.length > 70) errors.push(`${rel}: title length ${title.length}`);
   if (!rel.endsWith('404.html') && (desc.length < 70 || desc.length > 165)) errors.push(`${rel}: description length ${desc.length}`);
   if (!/<link rel="canonical" href="https:\/\/daivelle\.com/.test(html)) errors.push(`${rel}: missing canonical`);
