@@ -72,7 +72,7 @@ jobs:
       # Checks status codes AND content, so a parked/foreign page can never pass.
       - name: Smoke test
         run: |
-          for path in / /shop /about /contact /products/olive-embroidered-kurta-set; do
+          for path in / /shop /about /contact /products/sage-floral-anarkali-kurta-set; do
             body=$(curl -sf --retry 3 --retry-delay 3 "https://daivelle.com$path")
             echo "$body" | grep -q "<link rel=\"canonical\" href=\"https://daivelle.com" || { echo "✗ $path is not the Daivelle build"; exit 1; }
             echo "✓ $path"
