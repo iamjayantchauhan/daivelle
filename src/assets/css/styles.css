@@ -7,8 +7,9 @@
 @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; font-display: swap; src: url(/assets/fonts/cormorant-garamond-italic-latin.woff2) format('woff2'); }
 @font-face { font-family: 'Jost'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/assets/fonts/jost-latin.woff2) format('woff2'); }
 /* Metric-matched fallbacks keep layout stable while web fonts load (no CLS) */
-@font-face { font-family: 'Serif Fallback'; src: local('Times New Roman'), local('Times'); size-adjust: 92%; ascent-override: 98%; descent-override: 30%; }
-@font-face { font-family: 'Sans Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 96%; ascent-override: 106%; descent-override: 30%; }
+/* size-adjust measured in Chrome: Cormorant ≈ 93.4% of Times width, Jost (300) ≈ 92% of Arial */
+@font-face { font-family: 'Serif Fallback'; src: local('Times New Roman'), local('Times'); size-adjust: 93.4%; ascent-override: 99%; descent-override: 31%; line-gap-override: 0%; }
+@font-face { font-family: 'Sans Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 92%; ascent-override: 116%; descent-override: 41%; line-gap-override: 0%; }
 
 :root {
   /* Palette */
