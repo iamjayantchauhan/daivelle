@@ -17,9 +17,9 @@ jobs:
     name: Build & verify
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -29,7 +29,7 @@ jobs:
       - name: Verify build (links, metadata, structured data)
         run: node scripts/verify.mjs
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: dist
           path: dist/
@@ -43,7 +43,7 @@ jobs:
       name: production
       url: https://daivelle.com
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v5
         with:
           name: dist
           path: dist
@@ -69,13 +69,18 @@ jobs:
             -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes" \
             dist/ "$DEPLOY_USER@$DEPLOY_HOST:./"
 
+      # Checks status codes AND content, so a parked/foreign page can never pass.
       - name: Smoke test
         run: |
-          for path in / /shop /about /contact /products/olive-embroidered-kurta-set /sitemap.xml /robots.txt; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 3 "https://daivelle.com$path")
-            echo "$code  $path"
-            [ "$code" = "200" ] || exit 1
+          for path in / /shop /about /contact /products/olive-embroidered-kurta-set; do
+            body=$(curl -sf --retry 3 --retry-delay 3 "https://daivelle.com$path")
+            echo "$body" | grep -q "<link rel=\"canonical\" href=\"https://daivelle.com" || { echo "✗ $path is not the Daivelle build"; exit 1; }
+            echo "✓ $path"
           done
+          curl -sf https://daivelle.com/robots.txt | grep -q "Sitemap: https://daivelle.com/sitemap.xml" && echo "✓ /robots.txt"
+          curl -sf https://daivelle.com/sitemap.xml | grep -q "<urlset" && echo "✓ /sitemap.xml"
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://daivelle.com/this-page-does-not-exist)
+          [ "$code" = "404" ] && echo "✓ 404 handling" || { echo "✗ expected 404, got $code"; exit 1; }
 
       - name: Clean up key
         if: always()
