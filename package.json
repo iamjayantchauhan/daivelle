@@ -1,0 +1,14 @@
+{
+  "name": "daivelle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daivelle — The Everyday Edit. Static, SEO-first brand website.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "images": "node scripts/optimize-images.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node build.mjs && node scripts/serve.mjs"
+  }
+}
