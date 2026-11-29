@@ -2,7 +2,7 @@
 
 Brand website for **Daivelle**, live at **https://daivelle.com**.
 
-An informational, enquiry-led fashion site: visitors browse kurta sets, sarees, dresses and essentials, then enquire or order personally on WhatsApp / Instagram. There is no cart or online checkout.
+A simple, informational lookbook: Home, Collection, About and Contact pages plus a page per piece. Visitors enquire on WhatsApp or Instagram. There is no cart, checkout, filtering or size/colour selection.
 
 ## How it works
 
@@ -10,9 +10,9 @@ A zero-dependency static build (Node ≥ 20) pre-renders every page:
 
 ```
 src/
-  data/catalog.mjs      ← products, collections, categories, FAQs, contact details (edit this)
+  data/catalog.mjs      ← products, categories, FAQs, contact details (edit this)
   assets/css/styles.css ← design system (inlined into every page at build time)
-  assets/js/site.js     ← small progressive-enhancement script (menu, filters, gallery, forms)
+  assets/js/site.js     ← small progressive-enhancement script (menu, reveals, gallery, contact form)
   assets/img/           ← generated AVIF + WebP images (from /images via `npm run images`)
   assets/fonts/         ← self-hosted Cormorant Garamond + Jost (variable, latin)
 images/                 ← original photography and logo (source of truth)
@@ -32,8 +32,9 @@ node scripts/verify.mjs   # link / SEO / structured-data checks (also runs in CI
 
 Open `src/data/catalog.mjs` and copy a product entry. Key fields:
 
-- `price` — a number in INR shows the price on the site **and** in Google Product results. `null` shows "Price on request".
-- `stock` — `in`, `low` or `out`.
+- `price` — optional. A number in INR shows the price on the site **and** in Google Product results; `null` shows no price.
+- `colors`, `sizes`, `fabric`, `care`, `details` — shown as plain information on the piece's page.
+- `collections` — internal tags used only to pick "You may also love" suggestions.
 - `images` — names from `src/assets/img/manifest.json`. To add photos, place originals in `images/products/`, add them to `scripts/optimize-images.mjs`, then run `npm run images`.
 - `representative: true` — marks styling-reference photography that is not Daivelle's own shoot. Replace these with your own photos and remove the flag.
 
@@ -42,8 +43,8 @@ Each product automatically gets its own page (`/products/<id>`), structured data
 ## SEO & performance
 
 - Pre-rendered HTML with unique titles, descriptions, canonical URLs, Open Graph/Twitter cards and `en-IN` hreflang on every page.
-- JSON-LD: Organization, WebSite (+ site search), FAQPage, CollectionPage/ItemList, Product, BreadcrumbList.
-- Landing pages per category (`/shop/dresses`, `/shop/sarees`, …) and collection (`/collections/new-arrivals`, …).
+- JSON-LD: Organization, WebSite, FAQPage, CollectionPage/ItemList, Product, BreadcrumbList.
+- Retired URLs (`/collections/*`, `/shop/<category>`) 301-redirect to `/shop` (nginx).
 - `sitemap.xml` with image entries, `robots.txt`, web manifest, favicons.
 - Inlined CSS, one deferred 11 KB script, self-hosted preloaded fonts with metric-matched fallbacks (no layout shift), AVIF/WebP responsive images with explicit dimensions, LCP image preloaded with `fetchpriority="high"`, pre-compressed `.gz` assets, year-long immutable caching for versioned assets.
 
