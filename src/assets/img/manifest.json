@@ -100,5 +100,158 @@
       700,
       1000
     ]
+  },
+  "green-bandhani-kurta-set": {
+    "w": 1169,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "navy-printed-kurta-set-mustard-dupatta-photo": {
+    "w": 752,
+    "h": 1455,
+    "widths": [
+      400,
+      700,
+      752
+    ]
+  },
+  "berry-thread-work-kurta-set": {
+    "w": 1199,
+    "h": 1312,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "teal-mandala-print-kurta-set": {
+    "w": 1122,
+    "h": 1402,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "mehendi-green-printed-kurta-set": {
+    "w": 1122,
+    "h": 1402,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "black-elephant-print-kurta-palazzo-set": {
+    "w": 1169,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "olive-embroidered-kurta-palazzo-set": {
+    "w": 1169,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "purple-printed-kurta-set-tie-dye-dupatta": {
+    "w": 1169,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "lime-embroidered-yoke-kurta-set": {
+    "w": 1169,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "olive-floral-butta-kurta-set": {
+    "w": 1169,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "navy-printed-kurta-set-mustard-dupatta": {
+    "w": 1169,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "maroon-printed-kurta-set-mustard-dupatta": {
+    "w": 1024,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "embroidered-kurta-palazzo-coord-set": {
+    "w": 1169,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "olive-embroidered-short-kurta-set": {
+    "w": 960,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      960
+    ]
+  },
+  "plum-short-kurta-printed-pants-set": {
+    "w": 853,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      853
+    ]
+  },
+  "red-embroidered-short-kurti": {
+    "w": 960,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      960
+    ]
+  },
+  "purple-embroidered-short-kurti": {
+    "w": 960,
+    "h": 1280,
+    "widths": [
+      400,
+      700,
+      960
+    ]
   }
 }

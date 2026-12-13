@@ -309,7 +309,7 @@ const pages = []; // [path, lastmod, images[]]
 /* ================================================================ HOME */
 {
   const featured = [...PRODUCTS].filter((p) => p.stock !== 'out').sort(byPop).slice(0, 8);
-  const spot = PRODUCTS.find((p) => p.id === 'sage-floral-anarkali-kurta-set');
+  const spot = PRODUCTS.find((p) => p.id === 'navy-printed-kurta-set-mustard-dupatta');
   const heroSizes = '(min-width: 960px) 52vw, 100vw';
   const insta = ['lilac-floral-kurta-set', 'ivory-chikankari-anarkali-set', 'rose-pink-brocade-suit', 'sage-floral-anarkali-kurta-set-garden', 'marigold-lehenga-dupatta', 'blush-pink-embroidered-suit'];
 
@@ -372,17 +372,17 @@ const pages = []; // [path, lastmod, images[]]
   <div class="container">
     <div class="spotlight">
       <div class="spotlight__gallery spotlight__gallery--duo">
-        ${pic('sage-floral-anarkali-kurta-set', { sizes: '(min-width: 960px) 26vw, 50vw', cls: 'reveal-img', alt: 'Sage floral anarkali kurta set with ivory lace neckline, worn on a heritage veranda' })}
-        ${pic('sage-floral-anarkali-kurta-set-garden', { sizes: '(min-width: 960px) 26vw, 50vw', cls: 'reveal-img', alt: 'Sage floral anarkali kurta set with white pants, in a garden' })}
+        ${pic(spot.images[1], { sizes: '(min-width: 960px) 26vw, 50vw', cls: 'reveal-img', alt: 'Navy printed kurta set with lace yoke and mustard printed dupatta by Daivelle' })}
+        ${pic(spot.images[0], { sizes: '(min-width: 960px) 26vw, 50vw', cls: 'reveal-img img--contain', alt: 'Navy printed kurta set with mustard dupatta: neck, dupatta and print details' })}
       </div>
       <div>
         <span class="eyebrow reveal">Just Landed</span>
         <h2 class="h2 reveal" id="spot-title" style="margin:1rem 0 1.25rem">Grace in <em>every detail.</em></h2>
-        <p class="lede reveal">The ${esc(spot.name)}: a flared sage anarkali scattered with coral florals, finished with an ivory lace neckline and paired with crisp white pants. Light, graceful, made for every day.</p>
+        <p class="lede reveal">The ${esc(spot.name)}: a navy kurta with a fine all-over print and an ivory lace V-yoke, paired with matching pants and a bright mustard dupatta. Easy, polished, made for every day.</p>
         <ul class="spotlight__features">
-          <li class="reveal"><span class="num">i.</span><div><b>Lace V-Neckline</b><span>Ivory lace trim frames the neckline beautifully.</span></div></li>
-          <li class="reveal"><span class="num">ii.</span><div><b>Coral Block-Print Florals</b><span>Soft florals scattered across a flared anarkali.</span></div></li>
-          <li class="reveal"><span class="num">iii.</span><div><b>Crisp White Pants</b><span>Sage green · Sizes S to XXL.</span></div></li>
+          <li class="reveal"><span class="num">i.</span><div><b>Lace V-Yoke</b><span>Ivory lace frames the neckline beautifully.</span></div></li>
+          <li class="reveal"><span class="num">ii.</span><div><b>Mustard Printed Dupatta</b><span>A bright contrast to the deep navy print.</span></div></li>
+          <li class="reveal"><span class="num">iii.</span><div><b>Three-Piece Set</b><span>Kurta, pants and dupatta · Sizes M to XXL.</span></div></li>
         </ul>
         <div class="spotlight__ctas reveal">
           <a class="btn btn--wa" href="${wa(enquiry(spot))}" target="_blank" rel="noopener">${icon('whatsapp')} Enquire on WhatsApp</a>
@@ -451,7 +451,7 @@ const pages = []; // [path, lastmod, images[]]
     ld: [organization, website, faqLd(FAQS), itemList(featured)],
     body
   }));
-  pages.push(['/', TODAY, ['daivelle-hero-ivory-anarkali', 'sage-floral-anarkali-kurta-set']]);
+  pages.push(['/', TODAY, ['daivelle-hero-ivory-anarkali', ...spot.images]]);
 }
 
 /* ================================================================ COLLECTION (single lookbook page) */
@@ -499,7 +499,7 @@ for (const p of PRODUCTS) {
     ['Sizes', p.sizes.join(', ')],
     ['Fabric', p.fabric],
     ['Care', p.care]
-  ];
+  ].filter(([, v]) => v);
   const body = `
 <div class="container">
   <section class="pdp" data-pdp aria-label="Product details">

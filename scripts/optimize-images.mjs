@@ -32,7 +32,25 @@ const IMAGES = {
   'blush-pink-embroidered-suit': ['images/products/blush-embroidered-suit.jpg', WIDE_TALL],
   'sage-floral-anarkali-kurta-set': ['images/products/sage-anarkali-set-1.jpg', WIDE_TALL],
   'sage-floral-anarkali-kurta-set-garden': ['images/products/sage-anarkali-set-2.jpg', CARD],
-  'rose-pink-brocade-suit': ['images/products/rose-brocade-suit.jpg', CARD]
+  'rose-pink-brocade-suit': ['images/products/rose-brocade-suit.jpg', CARD],
+  // Daivelle's own product photography
+  'green-bandhani-kurta-set': ['images/products/images00001.jpeg', CARD],
+  'navy-printed-kurta-set-mustard-dupatta-photo': ['images/products/images00002.jpeg', CARD],
+  'berry-thread-work-kurta-set': ['images/products/images00003.jpeg', CARD],
+  'teal-mandala-print-kurta-set': ['images/products/images00004.jpeg', CARD],
+  'mehendi-green-printed-kurta-set': ['images/products/images00005.jpeg', CARD],
+  'black-elephant-print-kurta-palazzo-set': ['images/products/images00006.jpeg', CARD],
+  'olive-embroidered-kurta-palazzo-set': ['images/products/images00007.jpeg', CARD],
+  'purple-printed-kurta-set-tie-dye-dupatta': ['images/products/images00009.jpeg', CARD],
+  'lime-embroidered-yoke-kurta-set': ['images/products/images00010.jpeg', CARD],
+  'olive-floral-butta-kurta-set': ['images/products/images00011.jpeg', CARD],
+  'navy-printed-kurta-set-mustard-dupatta': ['images/products/images00012.jpeg', CARD],
+  'maroon-printed-kurta-set-mustard-dupatta': ['images/products/images00013.jpeg', CARD],
+  'embroidered-kurta-palazzo-coord-set': ['images/products/images00014.jpeg', CARD],
+  'olive-embroidered-short-kurta-set': ['images/products/images_00001.jpeg', CARD],
+  'plum-short-kurta-printed-pants-set': ['images/products/images_00002.jpeg', CARD],
+  'red-embroidered-short-kurti': ['images/products/images_00003.jpeg', CARD],
+  'purple-embroidered-short-kurti': ['images/products/images_00004.jpeg', CARD]
 };
 
 const dims = (f) => {
