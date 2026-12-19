@@ -2,6 +2,7 @@
 /**
  * Generates responsive AVIF + WebP images from the originals in /images.
  * Run locally (macOS) whenever source images change:  node scripts/optimize-images.mjs
+ * Only some images:  node scripts/optimize-images.mjs <name> [<name>…]  (keeps everything else)
  * Requires: sips (macOS), cwebp, avifenc  (brew install webp libavif)
  *
  * Output: src/assets/img/<name>-<width>.{avif,webp} + src/assets/img/manifest.json
@@ -9,7 +10,7 @@
  * so CI never needs image tooling.
  */
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, rmSync, existsSync, mkdtempSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, rmSync, existsSync, mkdtempSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -20,6 +21,8 @@ const tmp = mkdtempSync(join(tmpdir(), 'daivelle-img-'));
 
 // name -> [source, widths]
 const CARD = [400, 700, 1000];
+const PORTRAIT = [400, 586];
+const DETAIL = [160, 304];
 const WIDE_TALL = [400, 700, 1000, 1400];
 const IMAGES = {
   'daivelle-hero-ivory-anarkali': ['images/site/hero.jpg', [480, 800, 1200, 1600]],
@@ -50,7 +53,14 @@ const IMAGES = {
   'olive-embroidered-short-kurta-set': ['images/products/images_00001.jpeg', CARD],
   'plum-short-kurta-printed-pants-set': ['images/products/images_00002.jpeg', CARD],
   'red-embroidered-short-kurti': ['images/products/images_00003.jpeg', CARD],
-  'purple-embroidered-short-kurti': ['images/products/images_00004.jpeg', CARD]
+  'purple-embroidered-short-kurti': ['images/products/images_00004.jpeg', CARD],
+  // New arrivals: full poster, text-free portrait crop and round fabric close-up
+  'olive-embroidered-palazzo-set-dupatta': ['images/products/olive-embroidered-palazzo-set-dupatta.jpeg', CARD],
+  'olive-embroidered-palazzo-set-dupatta-portrait': ['images/products/olive-embroidered-palazzo-set-dupatta-portrait.jpg', PORTRAIT],
+  'olive-embroidered-palazzo-set-dupatta-detail': ['images/products/olive-embroidered-palazzo-set-dupatta-detail.jpg', DETAIL],
+  'emerald-bandhani-kurta-set-dupatta': ['images/products/emerald-bandhani-kurta-set-dupatta.jpeg', CARD],
+  'emerald-bandhani-kurta-set-dupatta-portrait': ['images/products/emerald-bandhani-kurta-set-dupatta-portrait.jpg', PORTRAIT],
+  'emerald-bandhani-kurta-set-dupatta-detail': ['images/products/emerald-bandhani-kurta-set-dupatta-detail.jpg', DETAIL]
 };
 
 const dims = (f) => {
@@ -58,11 +68,15 @@ const dims = (f) => {
   return [Number(/pixelWidth: (\d+)/.exec(o)[1]), Number(/pixelHeight: (\d+)/.exec(o)[1])];
 };
 
-if (existsSync(out)) rmSync(out, { recursive: true });
+const only = process.argv.slice(2);
+const unknown = only.filter((n) => !IMAGES[n]);
+if (unknown.length) { console.error('Unknown image(s): ' + unknown.join(', ')); process.exit(1); }
+if (!only.length && existsSync(out)) rmSync(out, { recursive: true });
 mkdirSync(out, { recursive: true });
-const manifest = {};
+const manifest = only.length ? JSON.parse(readFileSync(join(out, 'manifest.json'), 'utf8')) : {};
 
 for (const [name, [src, widths]] of Object.entries(IMAGES)) {
+  if (only.length && !only.includes(name)) continue;
   const file = join(root, src);
   const [w, h] = dims(file);
   const ws = [...new Set(widths.map((x) => Math.min(x, w)))];
@@ -77,8 +91,10 @@ for (const [name, [src, widths]] of Object.entries(IMAGES)) {
 }
 
 // Static brand files
-execFileSync('sips', ['-s', 'format', 'png', join(root, 'images/site/monogram.png'), '--out', join(out, 'daivelle-monogram.png')], { stdio: 'ignore' });
-execFileSync('cwebp', ['-quiet', '-q', '90', join(root, 'images/site/monogram.png'), '-o', join(out, 'daivelle-monogram.webp')]);
+if (!only.length) {
+  execFileSync('sips', ['-s', 'format', 'png', join(root, 'images/site/monogram.png'), '--out', join(out, 'daivelle-monogram.png')], { stdio: 'ignore' });
+  execFileSync('cwebp', ['-quiet', '-q', '90', join(root, 'images/site/monogram.png'), '-o', join(out, 'daivelle-monogram.webp')]);
+}
 
 writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
 rmSync(tmp, { recursive: true });

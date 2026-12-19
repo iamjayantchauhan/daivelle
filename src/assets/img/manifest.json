@@ -253,5 +253,55 @@
       700,
       960
     ]
+  },
+  "olive-embroidered-palazzo-set-dupatta": {
+    "w": 1086,
+    "h": 1448,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "olive-embroidered-palazzo-set-dupatta-portrait": {
+    "w": 586,
+    "h": 780,
+    "widths": [
+      400,
+      586
+    ]
+  },
+  "olive-embroidered-palazzo-set-dupatta-detail": {
+    "w": 312,
+    "h": 312,
+    "widths": [
+      160,
+      304
+    ]
+  },
+  "emerald-bandhani-kurta-set-dupatta": {
+    "w": 1086,
+    "h": 1448,
+    "widths": [
+      400,
+      700,
+      1000
+    ]
+  },
+  "emerald-bandhani-kurta-set-dupatta-portrait": {
+    "w": 586,
+    "h": 780,
+    "widths": [
+      400,
+      586
+    ]
+  },
+  "emerald-bandhani-kurta-set-dupatta-detail": {
+    "w": 304,
+    "h": 304,
+    "widths": [
+      160,
+      304
+    ]
   }
 }

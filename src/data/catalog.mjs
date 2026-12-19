@@ -10,6 +10,10 @@
  *   price    → optional number (INR). Shown on the site and in Google results
  *              when set; leave `null` to show no price.
  *   collections → internal tags, only used to pick "You may also love" pieces
+ *   arrival  → optional { portrait, detail, note }. Shows the piece in the New
+ *              Arrivals section at the top of the home page (two newest by
+ *              `added`). portrait = text-free 3:4 photo, detail = square
+ *              fabric close-up, note = short line under the name
  *   representative: true → photo is a styling reference, not Daivelle's own
  *              shoot. Replace with your own photography when available.
  */
@@ -39,6 +43,50 @@ export const CATEGORIES = {
 };
 
 export const PRODUCTS = [
+  {
+    id: 'olive-embroidered-palazzo-set-dupatta',
+    name: 'Olive Embroidered Palazzo Set with Dupatta',
+    category: 'kurta-sets',
+    collections: ['festive-lite', 'three-piece'],
+    price: null,
+    colors: [{ name: 'Olive Green', hex: '#7C7A16' }],
+    sizes: ['Ask us for sizes'],
+    stock: 'in',
+    badge: 'New Arrival',
+    images: ['olive-embroidered-palazzo-set-dupatta', 'olive-embroidered-palazzo-set-dupatta-portrait'],
+    arrival: {
+      portrait: 'olive-embroidered-palazzo-set-dupatta-portrait',
+      detail: 'olive-embroidered-palazzo-set-dupatta-detail',
+      note: 'Scalloped dupatta, colourful threadwork'
+    },
+    description:
+      'An olive green kurta with colourful embroidery at the neckline, sleeves and hem, paired with flowing palazzo pants and a scalloped, embroidered dupatta. Lightweight, graceful and easy to wear.',
+    details: ['Three-piece set: kurta, palazzo and dupatta', 'Embroidered neckline, sleeves and hem', 'Scalloped dupatta with embroidered border', 'Lightweight, for everyday elegance'],
+    popularity: 102,
+    added: '2026-12-19'
+  },
+  {
+    id: 'emerald-bandhani-kurta-set-dupatta',
+    name: 'Emerald Bandhani Kurta Set with Dupatta',
+    category: 'kurta-sets',
+    collections: ['everyday', 'printed', 'three-piece'],
+    price: null,
+    colors: [{ name: 'Emerald Green', hex: '#0F3D30' }],
+    sizes: ['Ask us for sizes'],
+    stock: 'in',
+    badge: 'New Arrival',
+    images: ['emerald-bandhani-kurta-set-dupatta', 'emerald-bandhani-kurta-set-dupatta-portrait'],
+    arrival: {
+      portrait: 'emerald-bandhani-kurta-set-dupatta-portrait',
+      detail: 'emerald-bandhani-kurta-set-dupatta-detail',
+      note: 'Floral bandhani, sheer striped dupatta'
+    },
+    description:
+      'A deep emerald kurta with an ivory bandhani print in floral medallions, paired with matching straight pants and a sheer striped dupatta with a tasselled edge. Lightweight and made for every day.',
+    details: ['Three-piece set: kurta, pants and dupatta', 'Bandhani print with floral medallions', 'Sheer striped dupatta with tassels', 'Lightweight, for everyday elegance'],
+    popularity: 101,
+    added: '2026-12-19'
+  },
   {
     id: 'olive-embroidered-short-kurta-set',
     name: 'Olive Embroidered Short Kurta Set',

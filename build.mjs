@@ -308,12 +308,44 @@ const pages = []; // [path, lastmod, images[]]
 
 /* ================================================================ HOME */
 {
-  const featured = [...PRODUCTS].filter((p) => p.stock !== 'out').sort(byPop).slice(0, 8);
+  const arrivals = [...PRODUCTS].filter((p) => p.arrival && p.stock !== 'out').sort(byNewest).slice(0, 2);
+  const arrivalSizes = '(min-width: 1200px) 370px, (min-width: 960px) 30vw, 46vw';
+  const featured = [...PRODUCTS].filter((p) => p.stock !== 'out' && !arrivals.includes(p)).sort(byPop).slice(0, 8);
   const spot = PRODUCTS.find((p) => p.id === 'navy-printed-kurta-set-mustard-dupatta');
   const heroSizes = '(min-width: 960px) 52vw, 100vw';
   const insta = ['lilac-floral-kurta-set', 'ivory-chikankari-anarkali-set', 'rose-pink-brocade-suit', 'sage-floral-anarkali-kurta-set-garden', 'marigold-lehenga-dupatta', 'blush-pink-embroidered-suit'];
 
+  const marquee = `
+<div class="marquee" aria-hidden="true"><div class="marquee__track">
+  ${[0, 1].map(() => '<div class="marquee__group"><span>Everyday, Elevated</span><i></i><span>Thoughtfully Curated</span><i></i><span>Grace in Every Detail</span><i></i><span>Dress Beautifully, Live Confidently</span><i></i></div>').join('')}
+</div></div>`;
+
   const body = `
+<section class="arrivals" id="new-arrivals" aria-labelledby="arrivals-title">
+  <div class="container arrivals__grid">
+    <div class="arrivals__intro">
+      <span class="eyebrow">Just In</span>
+      <h2 class="display arrivals__title" id="arrivals-title">New <em>Arrivals</em></h2>
+      <p class="arrivals__text">Two new three-piece sets in the richest greens of the season. Light to wear, lovely to look at.</p>
+    </div>
+    <div class="arrivals__looks">
+      ${arrivals.map((p) => `<a class="look" href="${productUrl(p)}">
+        <div class="look__frame">
+          <div class="look__arch">${pic(p.arrival.portrait, { sizes: arrivalSizes, cls: 'look__img', alt: `${p.name} by Daivelle`, eager: true, priority: true })}</div>
+          <div class="look__detail">${pic(p.arrival.detail, { sizes: '(min-width: 960px) 128px, 72px', alt: '', eager: true })}</div>
+        </div>
+        <h3 class="look__name">${esc(p.name)}</h3>
+        <p class="look__note">${esc(p.arrival.note)}</p>
+        <span class="look__cta">View the Set ${icon('arrow')}</span>
+      </a>`).join('')}
+    </div>
+    <div class="arrivals__ctas">
+      <a class="btn btn--wa" href="${wa('Hello Daivelle! I’d like to know more about your new arrivals.')}" target="_blank" rel="noopener">${icon('whatsapp')} Enquire on WhatsApp</a>
+      <a class="btn btn--ghost" href="/shop">View the Collection</a>
+    </div>
+  </div>
+</section>
+${marquee}
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__grid">
     <div class="hero__content">
@@ -329,14 +361,10 @@ const pages = []; // [path, lastmod, images[]]
       </div>
     </div>
     <div class="hero__media">
-      ${pic('daivelle-hero-ivory-anarkali', { sizes: heroSizes, cls: 'hero__img', alt: 'Woman in a flowing ivory chikankari anarkali with a sheer gold-edged dupatta by Daivelle, The Everyday Edit', eager: true, priority: true })}
+      ${pic('daivelle-hero-ivory-anarkali', { sizes: heroSizes, cls: 'hero__img', alt: 'Woman in a flowing ivory chikankari anarkali with a sheer gold-edged dupatta by Daivelle, The Everyday Edit' })}
     </div>
   </div>
 </section>
-
-<div class="marquee" aria-hidden="true"><div class="marquee__track">
-  ${[0, 1].map(() => '<div class="marquee__group"><span>Everyday, Elevated</span><i></i><span>Thoughtfully Curated</span><i></i><span>Grace in Every Detail</span><i></i><span>Dress Beautifully, Live Confidently</span><i></i></div>').join('')}
-</div></div>
 
 <section class="section" aria-labelledby="story-title">
   <div class="container">
@@ -376,7 +404,7 @@ const pages = []; // [path, lastmod, images[]]
         ${pic(spot.images[0], { sizes: '(min-width: 960px) 26vw, 50vw', cls: 'reveal-img img--contain', alt: 'Navy printed kurta set with mustard dupatta: neck, dupatta and print details' })}
       </div>
       <div>
-        <span class="eyebrow reveal">Just Landed</span>
+        <span class="eyebrow reveal">In the Details</span>
         <h2 class="h2 reveal" id="spot-title" style="margin:1rem 0 1.25rem">Grace in <em>every detail.</em></h2>
         <p class="lede reveal">The ${esc(spot.name)}: a navy kurta with a fine all-over print and an ivory lace V-yoke, paired with matching pants and a bright mustard dupatta. Easy, polished, made for every day.</p>
         <ul class="spotlight__features">
@@ -447,11 +475,11 @@ const pages = []; // [path, lastmod, images[]]
     path: '/', active: 'home',
     title: 'Daivelle · The Everyday Edit | Kurta Sets, Suits & Anarkalis',
     description: 'Daivelle, The Everyday Edit: thoughtfully curated Indian ethnic wear for women. Kurta sets, suits, anarkalis and lehengas. Enquire on WhatsApp.',
-    preload: `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset('daivelle-hero-ivory-anarkali', 'avif')}" imagesizes="${heroSizes}" fetchpriority="high">`,
-    ld: [organization, website, faqLd(FAQS), itemList(featured)],
+    preload: arrivals.map((p) => `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(p.arrival.portrait, 'avif')}" imagesizes="${arrivalSizes}" fetchpriority="high">`).join('\n'),
+    ld: [organization, website, faqLd(FAQS), itemList([...arrivals, ...featured])],
     body
   }));
-  pages.push(['/', TODAY, ['daivelle-hero-ivory-anarkali', ...spot.images]]);
+  pages.push(['/', TODAY, [...arrivals.flatMap((p) => p.images), 'daivelle-hero-ivory-anarkali', ...spot.images]]);
 }
 
 /* ================================================================ COLLECTION (single lookbook page) */
